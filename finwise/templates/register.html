@@ -1,0 +1,61 @@
+{% extends 'base_public.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+
+  <div class="card p-4 shadow" style="width: 400px; border-radius: 15px;">
+
+    <h3 class="text-center mb-4">Crear cuenta</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Usuario -->
+      <div class="mb-3">
+        <label>Usuario</label>
+        {{ form.username }}
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label>Correo</label>
+        {{ form.email }}
+      </div>
+
+      <!-- Nombre -->
+      <div class="mb-3">
+        <label>Nombre</label>
+        {{ form.first_name }}
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label>Contraseña</label>
+        {{ form.password1 }}
+      </div>
+
+      <!-- Confirmar Password -->
+      <div class="mb-3">
+        <label>Confirmar contraseña</label>
+        {{ form.password2 }}
+      </div>
+
+      <!-- Imagen -->
+      <div class="mb-3">
+        <label>Foto de perfil</label>
+        {{ form.imagen }}
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">
+        Registrarse
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

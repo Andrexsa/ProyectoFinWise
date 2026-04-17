@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>FinWise</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body class="dashboard-bg">
+
+<div class="d-flex">
+
+  <!-- 🔥 SIDEBAR -->
+  <div class="sidebar p-3 d-flex flex-column">
+
+    <div class="text-center mb-4">
+      {% if request.user.perfil.imagen %}
+      <img src="{{ request.user.perfil.imagen.url }}" class="profile-img mb-2">
+      {% else %}
+      <img src="{% static 'imagenes/user.png' %}" class="profile-img mb-2">
+      {% endif %}
+      <h6>{{ request.user.first_name }}</h6>
+      <small>{{ request.user.email }}</small>
+    </div>
+
+    <ul class="nav flex-column">
+      <li><a class="nav-link" href="/ahorro/ahorros_html/">🏠 Dashboard</a></li>
+      <li><a class="nav-link" href="#">📊 Inversiones</a></li>
+      <li><a class="nav-link" href="#">📋 Presupuesto</a></li>
+      <li><a class="nav-link" href="#">💱 Divisas</a></li>
+    </ul>
+
+    <div class="mt-auto pt-3">
+      <hr>
+      <a class="nav-link text-danger" href="/usuarios/logout/">🚪 Cerrar sesión</a>
+    </div>
+
+  </div>
+
+  <!-- 🔥 CONTENIDO -->
+  <div class="content p-4 w-100">
+    {% block content %}{% endblock %}
+  </div>
+
+</div>
+
+</body>
+</html>
